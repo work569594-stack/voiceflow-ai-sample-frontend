@@ -1,0 +1,238 @@
+@import "tailwindcss";
+
+@theme {
+  --color-vf-black: #000000;
+  --color-vf-surface: #101010;
+  --color-vf-elevated: #222227;
+  --color-vf-cream: #FEFDF5;
+  --color-vf-cream-soft: #F7F5E9;
+  --color-vf-mint: #00E3AA;
+  --color-vf-mint-dim: #00C493;
+  --color-vf-lime: #BEE595;
+  --color-vf-sky: #AED3F9;
+  --color-vf-muted: #A7A7A9;
+  --color-vf-muted-dark: #525258;
+  --color-vf-border-dark: #3D3D46;
+  --color-vf-border-dark-subtle: #25252B;
+  --color-vf-border-light: #E6E3D3;
+
+  --font-display: "Barlow Condensed", "Arial Narrow", sans-serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+:root {
+  --vf-bg-dark: #000000;
+  --vf-surface-dark: #101010;
+  --vf-elevated-dark: #222227;
+  --vf-bg-cream: #FEFDF5;
+  --vf-ink-light: #FEFDF5;
+  --vf-ink-dark: #000000;
+  --vf-mint: #00E3AA;
+  --vf-lime: #BEE595;
+  --vf-sky: #AED3F9;
+  --vf-muted-on-dark: #A7A7A9;
+  --vf-border-dark: #3D3D46;
+  --vf-border-light: #E6E3D3;
+  --vf-ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  color-scheme: dark;
+}
+
+html {
+  font-family: var(--font-sans);
+  scroll-padding-top: 84px;
+  background-color: var(--vf-bg-dark);
+}
+
+body {
+  overflow-x: clip;
+  text-rendering: optimizeLegibility;
+}
+
+/* Display typography helpers */
+.font-display-vf {
+  font-family: var(--font-display);
+  letter-spacing: -0.02em;
+  line-height: 0.94;
+  text-wrap: balance;
+}
+
+.font-mono-vf {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Accessible focus rings */
+:focus-visible {
+  outline: 2px solid var(--vf-mint);
+  outline-offset: 3px;
+}
+
+/* Subtle architectural grid overlays */
+.bg-grid-dark {
+  background-image:
+    linear-gradient(to right, rgba(61, 61, 70, 0.22) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(61, 61, 70, 0.22) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+.bg-grid-light {
+  background-image:
+    linear-gradient(to right, rgba(0, 0, 0, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(0, 0, 0, 0.045) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+/* Stripe-inspired subtle ambient mesh on dark dashboard canvas (GPU compositor only) */
+@keyframes meshDrift {
+  0% {
+    transform: translate3d(-4%, -2%, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(4%, 3%, 0) scale(1.06);
+  }
+  100% {
+    transform: translate3d(-4%, -2%, 0) scale(1);
+  }
+}
+
+@keyframes meshDriftSlow {
+  0% {
+    transform: translate3d(3%, 2%, 0) scale(1.04);
+  }
+  50% {
+    transform: translate3d(-3%, -3%, 0) scale(1);
+  }
+  100% {
+    transform: translate3d(3%, 2%, 0) scale(1.04);
+  }
+}
+
+.animate-mesh-primary {
+  animation: meshDrift 18s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-mesh-secondary {
+  animation: meshDriftSlow 24s ease-in-out infinite;
+  will-change: transform;
+}
+
+/* Subtle hairline scan line used on flow diagrams */
+@keyframes flowDash {
+  to {
+    stroke-dashoffset: -36;
+  }
+}
+
+.animate-flow-dash {
+  animation: flowDash 1.6s linear infinite;
+}
+
+@keyframes subtleWaveBar {
+  0%, 100% {
+    transform: scaleY(0.28);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+.wave-bar-idle {
+  transform-origin: center;
+  animation: subtleWaveBar 2.8s ease-in-out infinite;
+}
+
+/* Cinematic minimal dark-mode surface depth */
+.vf-surface-cinematic {
+  box-shadow:
+    0 1px 0 0 rgba(254, 253, 245, 0.04) inset,
+    0 24px 72px -32px rgba(0, 0, 0, 0.88);
+}
+
+.vf-panel-subtle {
+  box-shadow:
+    0 1px 0 0 rgba(254, 253, 245, 0.03) inset,
+    0 16px 40px -24px rgba(0, 0, 0, 0.72);
+}
+
+/* Delicate grain texture for cinematic depth (static, zero GPU cost) */
+.vf-grain-overlay {
+  background-image: radial-gradient(rgba(254, 253, 245, 0.035) 1px, transparent 0);
+  background-size: 28px 28px;
+}
+
+/* Signature spherical wave visual: slow floating, breathing, and subtle rotation */
+@keyframes vfSphereFloat {
+  0% {
+    transform: translate3d(0px, 0px, 0px) scale(1);
+  }
+  25% {
+    transform: translate3d(6px, -9px, 0px) scale(1.012);
+  }
+  50% {
+    transform: translate3d(-4px, -13px, 0px) scale(1.018);
+  }
+  75% {
+    transform: translate3d(-8px, -4px, 0px) scale(1.006);
+  }
+  100% {
+    transform: translate3d(0px, 0px, 0px) scale(1);
+  }
+}
+
+@keyframes vfSphereRotate {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes vfSphereGlow {
+  0%, 100% {
+    opacity: 0.24;
+    transform: scale(0.97);
+  }
+  50% {
+    opacity: 0.42;
+    transform: scale(1.04);
+  }
+}
+
+.animate-sphere-float {
+  animation: vfSphereFloat 8.6s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-sphere-rotate {
+  animation: vfSphereRotate 28s linear infinite;
+  will-change: transform;
+}
+
+.animate-sphere-glow {
+  animation: vfSphereGlow 7.2s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+/* Respect reduced motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .animate-mesh-primary,
+  .animate-mesh-secondary,
+  .animate-flow-dash,
+  .wave-bar-idle,
+  .animate-sphere-float,
+  .animate-sphere-rotate,
+  .animate-sphere-glow {
+    animation: none !important;
+  }
+}

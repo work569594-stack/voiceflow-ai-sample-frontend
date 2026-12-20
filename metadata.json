@@ -1,0 +1,6 @@
+{
+  "name": "VoiceFlow AI",
+  "description": "AI-powered virtual receptionist platform for managing incoming customer conversations.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
